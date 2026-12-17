@@ -1,0 +1,52 @@
+{
+  "mode": "model",
+  "baseline": 88.0,
+  "floor": 50.0,
+  "ceil": 97.0,
+  "gain": 0.35,
+  "max_step": 1.5,
+  "reversion": 0.03,
+  "spread_low": 4,
+  "spread_high": 3,
+  "max_items": 20,
+  "max_age_hours": 6,
+  "keep_points": 48,
+  "feeds": [
+    "https://news.google.com/rss/search?q=Syria+Sharaa&hl=en&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%D8%B3%D9%88%D8%B1%D9%8A%D8%A7+%D8%A7%D9%84%D8%B4%D8%B1%D8%B9&hl=ar&gl=SA&ceid=SA:ar",
+    "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
+  ],
+  "allowed_domains": [
+    "reuters.com",
+    "apnews.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "aljazeera.com",
+    "aljazeera.net",
+    "france24.com",
+    "alarabiya.net",
+    "english.alarabiya.net",
+    "enabbaladi.net",
+    "syriadirect.org",
+    "syriahr.com",
+    "npr.org",
+    "theguardian.com",
+    "ft.com",
+    "timesofisrael.com",
+    "almonitor.com",
+    "al-monitor.com",
+    "dw.com",
+    "aa.com.tr"
+  ],
+  "keywords": [
+    "syria",
+    "syrian",
+    "sharaa",
+    "al-sharaa",
+    "damascus",
+    "سوريا",
+    "سوري",
+    "الشرع",
+    "دمشق"
+  ]
+}

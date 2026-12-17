@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>احتمال بقاء الشرع في 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--fg:#16140f;--mut:#6b655a;--card:#fff;--line:#d9d2c3;--up:#1f7a4d;--dn:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#14120f;--fg:#f7f2e8;--mut:#a39c8d;--card:#201d17;--line:#3a352b;--up:#4cc38a;--dn:#ff7a6e}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:Alexandria,Tahoma,sans-serif;font-weight:300;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:14px;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,calc(50% - 250px)) calc(14px + env(safe-area-inset-bottom,0px))}
+.top{font-size:.8rem;color:var(--mut);font-weight:500}
+.hero{text-align:center;line-height:1.1}
+.pct{font-size:clamp(4.5rem,26vw,8.5rem);font-weight:900;letter-spacing:-.02em}
+.pct span{font-size:.45em}
+.lbl{font-size:.95rem;color:var(--mut);margin-top:4px}
+.news{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.d{font-size:1.5rem;font-weight:900;direction:ltr;text-align:center;line-height:1.2;color:var(--mut)}
+.d small{display:block;font-size:.65rem;font-weight:500;color:var(--mut)}
+.news h2{font-size:.98rem;font-weight:500;line-height:1.6}
+.news a{color:inherit}
+.news p{font-size:.72rem;color:var(--mut);margin-top:2px}
+.chart{min-height:120px;position:relative}
+.chart svg{width:100%;height:100%;display:block}
+.foot{font-size:.7rem;color:var(--mut);text-align:center}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top">احتمال بقاء الشرع في السلطة · 2027</div>
+<div class="hero"><div class="pct" id="pct">—<span>%</span></div><div class="lbl" id="rng"></div></div>
+<div class="news"><div class="d" id="d"><span id="dv">—</span><small>نقطة</small></div>
+<div><h2 id="nt">جارٍ التحميل…</h2><p id="ns"></p></div></div>
+<div class="chart" id="ch"></div>
+<div class="foot">تقدير آلي من الأخبار المنشورة، وليس نبوءة · <span id="up"></span> · <a href="methodology.html">المنهج</a></div>
+<script>
+const F={security:"الأمن",coalition:"تماسك الائتلاف",economy:"الاقتصاد",external:"الدعم الخارجي",israel_suwayda:"إسرائيل والسويداء",assad_remnants:"فلول الأسد",politics:"الشرعية والسياسة"};
+const $=i=>document.getElementById(i);
+let s=[],col="var(--mut)";
+function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4));
+ return m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.round(m/60)+" ساعة":"قبل "+Math.round(m/1440)+" يوم"}
+function render(D){
+ s=D.series.map(x=>x.v);if(s.length<2)s=[s[0],s[0]];
+ $("pct").firstChild.nodeValue=Math.round(D.value);
+ $("rng").textContent="النطاق المقدَّر "+D.low+"–"+D.high+"%";
+ $("up").textContent="آخر تحديث "+ago(D.updated);
+ const n=D.news;
+ if(n){
+  const dl=n.delta;col=dl>0?"var(--up)":dl<0?"var(--dn)":"var(--mut)";
+  $("dv").textContent=(dl>0?"+":dl<0?"−":"")+Math.abs(dl);$("d").style.color=col;
+  const h=$("nt");h.textContent="";
+  if(/^https:\/\//.test(n.url||"")){const a=document.createElement("a");a.href=n.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=n.title;h.appendChild(a)}else h.textContent=n.title;
+  $("ns").textContent=n.source+" · "+ago(n.published)+" · "+(F[n.factor]||"")+" · "+n.reason;
+ }else{$("nt").textContent="لا توجد أخبار مؤثرة بعد";$("dv").textContent="0"}
+ draw();
+}
+function draw(){
+ const c=$("ch"),w=c.clientWidth,h=c.clientHeight;if(w<50||h<50||!s.length)return;
+ const p=8,mn=Math.min(...s)-.6,mx=Math.max(...s)+.6;
+ const x=i=>p+i*(w-2*p)/(s.length-1),y=v=>p+(mx-v)*(h-2*p-4)/(mx-mn);
+ const pts=s.map((v,i)=>[x(i),y(v)]);
+ const ln=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join("");
+ const e=pts[pts.length-1];
+ c.innerHTML='<svg viewBox="0 0 '+w+' '+h+'"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".25"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><path d="'+ln+'L'+e[0]+' '+h+'L'+pts[0][0]+' '+h+'Z" fill="url(#g)"/><path d="'+ln+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="5" fill="'+col+'"/></svg>';
+}
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(render).catch(()=>{$("nt").textContent="تعذّر تحميل البيانات"});
+addEventListener("resize",draw);
+</script>
+</body>
+</html>
