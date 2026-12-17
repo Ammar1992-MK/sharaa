@@ -17,36 +17,12 @@
     "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
   ],
   "allowed_domains": [
-    "reuters.com",
-    "apnews.com",
-    "bbc.com",
-    "bbc.co.uk",
-    "aljazeera.com",
-    "aljazeera.net",
-    "france24.com",
-    "alarabiya.net",
-    "english.alarabiya.net",
-    "enabbaladi.net",
-    "syriadirect.org",
-    "syriahr.com",
-    "npr.org",
-    "theguardian.com",
-    "ft.com",
-    "timesofisrael.com",
-    "almonitor.com",
-    "al-monitor.com",
-    "dw.com",
-    "aa.com.tr"
+    "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "aljazeera.com", "aljazeera.net",
+    "france24.com", "alarabiya.net", "english.alarabiya.net", "enabbaladi.net",
+    "syriadirect.org", "syriahr.com", "npr.org", "theguardian.com", "ft.com",
+    "timesofisrael.com", "almonitor.com", "al-monitor.com", "dw.com", "aa.com.tr"
   ],
-  "keywords": [
-    "syria",
-    "syrian",
-    "sharaa",
-    "al-sharaa",
-    "damascus",
-    "سوريا",
-    "سوري",
-    "الشرع",
-    "دمشق"
-  ]
+  "keywords": ["syria", "syrian", "sharaa", "al-sharaa", "damascus", "سوريا", "سوري", "الشرع", "دمشق"],
+  "bootstrap_age_hours": 24,
+  "bootstrap_max_items": 30
 }
