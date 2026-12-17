@@ -36,7 +36,7 @@ def domain_ok(host):
     host = host.lower().removeprefix("www.")
     return any(host == d or host.endswith("." + d) for d in CFG["allowed_domains"])
 
-def fetch_items():
+def fetch_items(max_age=None):
     out, seen = [], set()
     now = dt.datetime.now(dt.timezone.utc)
     for url in CFG["feeds"]:
@@ -56,7 +56,7 @@ def fetch_items():
                 continue
             pp = e.get("published_parsed")
             ts = dt.datetime(*pp[:6], tzinfo=dt.timezone.utc) if pp else now
-            if (now - ts).total_seconds() > CFG["max_age_hours"] * 3600:
+            if (now - ts).total_seconds() > (max_age or CFG["max_age_hours"]) * 3600:
                 continue
             iid = hashlib.sha1(title.lower().encode()).hexdigest()[:16]
             if iid in seen:
@@ -136,7 +136,10 @@ def main():
     series = data["series"] if data else []
     news = data.get("news") if data else None
     known = set(state["seen"])
-    items = sorted((i for i in fetch_items() if i["id"] not in known), key=lambda x: x["ts"], reverse=True)[:CFG["max_items"]]
+    boot = data is None or (data.get("news") is None and len(series) <= 1)
+    age = CFG.get("bootstrap_age_hours", 24) if boot else None
+    limit = CFG.get("bootstrap_max_items", 30) if boot else CFG["max_items"]
+    items = sorted((i for i in fetch_items(age) if i["id"] not in known), key=lambda x: x["ts"], reverse=True)[:limit]
     delta, best, est = 0.0, None, None
     model_mode = CFG.get("mode") == "model"
     if items:
